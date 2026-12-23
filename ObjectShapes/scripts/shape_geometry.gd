@@ -72,7 +72,8 @@ static func length_of(points: PoolVector2Array) -> float:
 
 # Places of `count` objects. `rolls` holds one Dictionary of random numbers per object:
 # "spacing" and "distance" from -1 to 1. The two randomness amounts go from 0 to 1.
-# Returns an Array of {"position", "outward"}; "outward" points away from the centre.
+# Returns an Array of {"position", "outward", "along"}: "outward" points away from the centre, "along" is
+# the direction of the outline there (clockwise). On a corner, it is the one of the side that ends there.
 static func spread(shape: String, half: Vector2, params: Dictionary, count: int,
 		spacing_random: float, distance_random: float, rolls: Array) -> Array:
 	var points = outline(shape, half, params)
@@ -101,6 +102,7 @@ static func spread(shape: String, half: Vector2, params: Dictionary, count: int,
 		var place = _at_distance(points, stops[i])
 		var pos: Vector2 = place[0]
 		var normal: Vector2 = place[1]
+		var along = Vector2(-normal.y, normal.x)
 		var outward: Vector2
 		if shape == "Line":
 			outward = normal
@@ -108,7 +110,7 @@ static func spread(shape: String, half: Vector2, params: Dictionary, count: int,
 			if normal.dot(pos) < 0:
 				normal = -normal
 			outward = pos.normalized() if pos.length() > 0.001 else normal
-		result.append({"position": pos + normal * drift * rolls[i]["distance"], "outward": outward})
+		result.append({"position": pos + normal * drift * rolls[i]["distance"], "outward": outward, "along": along})
 	return result
 
 
@@ -120,7 +122,7 @@ static func _at_distance(points: PoolVector2Array, distance: float) -> Array:
 		var a = points[i]
 		var b = points[i + 1]
 		var size = a.distance_to(b)
-		if size > 0.0 and (left <= size or i == last):
+		if size > 0.0 and (left <= size + 0.01 or i == last):
 			var along = (b - a) / size
 			return [a + along * min(left, size), Vector2(along.y, -along.x)]
 		left -= size

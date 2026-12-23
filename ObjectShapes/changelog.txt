@@ -1,4 +1,7 @@
 OBJECT SHAPES
 
+v1.1.0
+- Added an "Along the shape" orientation: objects are parallel to each side of the shape
+
 v1.0.0
 - Initial release

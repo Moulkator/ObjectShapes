@@ -1,7 +1,7 @@
 {
 	"name": "Object Shapes",
 	"unique_id": "Moulk.ObjectShapes",
-	"version": "1.0.0",
+	"version": "1.1.0",
 	"author": "Moulk",
 	"description": "Places a chosen number of objects along geometric shapes (circle, square, star, arc, spiral...), with the Object Tool or the Scatter Tool. The shape can be previewed, moved, resized and rotated before it is placed.",
 	"dd_version": "1.2.0.1"

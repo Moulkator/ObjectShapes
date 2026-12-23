@@ -20,12 +20,13 @@ const CONTENT_PATH := "VPartition/Panels/HSplit/Content"
 const UI_RECTS_KEY := "_extra_ui_rects"
 const UI_RECT_NAME := "object_shapes"
 
-const ORIENTATIONS := ["Towards the centre", "Outwards", "Random", "One direction", "Tool's rotation"]
+const ORIENTATIONS := ["Towards the centre", "Outwards", "Along the shape", "Random", "One direction", "Tool's rotation"]
 const TO_CENTRE := 0
 const OUTWARDS := 1
-const RANDOM := 2
-const ONE_DIRECTION := 3
-const TOOL_ROTATION := 4
+const ALONG := 2
+const RANDOM := 3
+const ONE_DIRECTION := 4
+const TOOL_ROTATION := 5
 
 const MAX_COUNT := 500
 const HANDLE_PX := 6.0
@@ -166,7 +167,7 @@ func _build_panel() -> void:
 	_add_slider("spacing", "Spacing randomness (%)", 0, 100, 1, "Objects get closer to or further from each other along the shape.", reset_icon)
 	_add_slider("distance", "Distance randomness (%)", 0, 100, 1, "Objects drift away from the outline, on both sides.\n100%: up to half the radius of the shape.", reset_icon)
 	_add_group()
-	_add_menu("orientation", "Orientation", ORIENTATIONS, "Where the bottom of the image points to.\nTowards / Outwards on a line: its two sides.\nTool's rotation: the rotation set in this tool.")
+	_add_menu("orientation", "Orientation", ORIENTATIONS, "Where the bottom of the image points to.\nTowards / Outwards on a line: its two sides.\nAlong the shape: parallel to each side.\nTool's rotation: the rotation set in this tool.")
 	_angle_label = _add_slider("angle", "Angle offset", -180, 180, 1, "", reset_icon)
 
 	var buttons = HBoxContainer.new()
@@ -323,7 +324,7 @@ func _refresh_panel() -> void:
 	_rows["arc"].visible = shape == "Arc"
 	_rows["turns"].visible = shape == "Spiral"
 	var orientation = _params["orientation"]
-	_rows["angle"].visible = orientation in [TO_CENTRE, OUTWARDS, ONE_DIRECTION]
+	_rows["angle"].visible = orientation in [TO_CENTRE, OUTWARDS, ALONG, ONE_DIRECTION]
 	_angle_label.text = "Direction (angle)" if orientation == ONE_DIRECTION else "Angle offset"
 	_place_button.disabled = not _pending
 	_cancel_button.disabled = not _pending
@@ -541,6 +542,8 @@ func _compute_items() -> Array:
 				angle = outwards + PI + deg2rad(_params["angle"])
 			OUTWARDS:
 				angle = outwards + deg2rad(_params["angle"])
+			ALONG:
+				angle = spots[i]["along"].rotated(_rotation).angle() + deg2rad(_params["angle"])
 			RANDOM:
 				angle = roll["rotation"] * TAU
 			ONE_DIRECTION:

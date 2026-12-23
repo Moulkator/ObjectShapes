@@ -34,7 +34,7 @@ One **Undo** removes all the objects of a shape. They are normal Dungeondraft ob
 | **Count** | Total number of objects. |
 | **Spacing randomness** | Objects get closer to or further from each other along the shape. |
 | **Distance randomness** | Objects drift away from the outline, on both sides. |
-| **Orientation** | Towards the centre, Outwards, Random, One direction, or the rotation set in the tool. The bottom of the image is taken as its front. |
+| **Orientation** | Towards the centre, Outwards, Along the shape (parallel to each side), Random, One direction, or the rotation set in the tool. The bottom of the image is taken as its front. |
 | **Angle offset** | Turns every object by the same angle. |
 | **Reroll** | Draws new random numbers. |
 
